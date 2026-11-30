@@ -198,7 +198,7 @@
           "type": "string"
         },
         "tag": {
-          "default": "v2.4.1",
+          "default": "v2.6.0",
           "description": "Overrides the image tag",
           "title": "tag",
           "type": "string"
