@@ -2,8 +2,8 @@ apiVersion: v2
 name: github-exporter
 description: A Helm Chart for the GitHub Prometheus Exporter
 type: application
-version: 2.8.1
-appVersion: "v2.4.1"
+version: 2.9.0
+appVersion: "v2.6.0"
 home: https://github.com/christianhuth/helm-charts
 icon: https://raw.githubusercontent.com/christianhuth/helm-charts/refs/heads/main/charts/github-exporter/icon.svg
 maintainers:
@@ -13,8 +13,8 @@ sources:
   - https://github.com/githubexporter/github-exporter
 annotations:
   artifacthub.io/changes: |
-    - kind: added
-      description: instructions for installing the chart from the OCI registry to the README
+    - kind: changed
+      description: App Version to v2.6.0
   artifacthub.io/links: |
     - name: support
       url: https://github.com/christianhuth/helm-charts/issues

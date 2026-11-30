@@ -1,7 +1,7 @@
 # github-exporter
 
-## 2.8.1
+## 2.9.0
 
-### Added
+### Changed
 
-- instructions for installing the chart from the OCI registry to the README
+- App Version to v2.6.0
