@@ -151,6 +151,13 @@ Instead of `externalDatabase.existingSecret` you can set `externalDatabase.passw
 | ingress.hosts[0].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | ingress.ip | string | `""` | ip to resolve public uri behind reverse proxy |
 | ingress.tls | list | `[]` |  |
+| livenessProbe.enabled | bool | `true` | Enable the livenessProbe. |
+| livenessProbe.failureThreshold | int | `3` | Failure threshold for livenessProbe |
+| livenessProbe.httpGet.path | string | `"/"` | Path for livenessProbe |
+| livenessProbe.initialDelaySeconds | int | `0` | Initial delay seconds for livenessProbe |
+| livenessProbe.periodSeconds | int | `10` | Period seconds for livenessProbe |
+| livenessProbe.successThreshold | int | `1` | Success threshold for livenessProbe |
+| livenessProbe.timeoutSeconds | int | `1` | Timeout seconds for livenessProbe |
 | nameOverride | string | `""` | Provide a name in place of `headwind-mdm` |
 | nodeSelector | object | `{}` | Node labels for pod assignment |
 | persistence.accessModes[0] | string | `"ReadWriteOnce"` |  |
@@ -169,6 +176,13 @@ Instead of `externalDatabase.existingSecret` you can set `externalDatabase.passw
 | postgresql.cluster.storage.size | string | `"8Gi"` | Size of the PVC of each instance |
 | postgresql.enabled | bool | `true` | Enable a PostgreSQL cluster managed by the CloudNativePG operator. Requires the operator to be installed in the cluster (see README). |
 | postgresql.version.postgresql | string | `"18"` | PostgreSQL major version. Has to match the major version of `postgresql.cluster.imageName`. |
+| readinessProbe.enabled | bool | `true` | Enable the readinessProbe. |
+| readinessProbe.failureThreshold | int | `3` | Failure threshold for readinessProbe |
+| readinessProbe.httpGet.path | string | `"/"` | Path for readinessProbe |
+| readinessProbe.initialDelaySeconds | int | `0` | Initial delay seconds for readinessProbe |
+| readinessProbe.periodSeconds | int | `10` | Period seconds for readinessProbe |
+| readinessProbe.successThreshold | int | `1` | Success threshold for readinessProbe |
+| readinessProbe.timeoutSeconds | int | `1` | Timeout seconds for readinessProbe |
 | replicaCount | int | `1` | Number of replicas |
 | resources | object | `{}` | Resource limits and requests for the headwind pods. |
 | revisionHistoryLimit | int | `10` | The number of old ReplicaSets to retain |
@@ -190,6 +204,13 @@ Instead of `externalDatabase.existingSecret` you can set `externalDatabase.passw
 | serviceAccount.annotations | object | `{}` | Annotations to add to the service account |
 | serviceAccount.create | bool | `true` | Specifies whether a service account should be created |
 | serviceAccount.name | string | `""` | The name of the service account to use. If not set and create is true, a name is generated using the fullname template |
+| startupProbe.enabled | bool | `true` | Enable the startupProbe. The container downloads the Headwind MDM web application on its first start and deploys it on every start, so the default allows up to 5 minutes before the livenessProbe takes over. |
+| startupProbe.failureThreshold | int | `30` | Failure threshold for startupProbe |
+| startupProbe.httpGet.path | string | `"/"` | Path for startupProbe |
+| startupProbe.initialDelaySeconds | int | `0` | Initial delay seconds for startupProbe |
+| startupProbe.periodSeconds | int | `10` | Period seconds for startupProbe |
+| startupProbe.successThreshold | int | `1` | Success threshold for startupProbe |
+| startupProbe.timeoutSeconds | int | `1` | Timeout seconds for startupProbe |
 | tolerations | list | `[]` | Toleration labels for pod assignment |
 
 Specify each parameter using the `--set key=value[,key=value]` argument to `helm install`.
