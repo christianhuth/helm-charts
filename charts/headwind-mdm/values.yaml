@@ -140,6 +140,57 @@ autoscaling:
   targetCPUUtilizationPercentage: 80
   # targetMemoryUtilizationPercentage: 80
 
+livenessProbe:
+  # -- Enable the livenessProbe.
+  enabled: true
+  # -- Failure threshold for livenessProbe
+  failureThreshold: 3
+  httpGet:
+    # -- Path for livenessProbe
+    path: "/"
+  # -- Initial delay seconds for livenessProbe
+  initialDelaySeconds: 0
+  # -- Period seconds for livenessProbe
+  periodSeconds: 10
+  # -- Success threshold for livenessProbe
+  successThreshold: 1
+  # -- Timeout seconds for livenessProbe
+  timeoutSeconds: 1
+
+readinessProbe:
+  # -- Enable the readinessProbe.
+  enabled: true
+  # -- Failure threshold for readinessProbe
+  failureThreshold: 3
+  httpGet:
+    # -- Path for readinessProbe
+    path: "/"
+  # -- Initial delay seconds for readinessProbe
+  initialDelaySeconds: 0
+  # -- Period seconds for readinessProbe
+  periodSeconds: 10
+  # -- Success threshold for readinessProbe
+  successThreshold: 1
+  # -- Timeout seconds for readinessProbe
+  timeoutSeconds: 1
+
+startupProbe:
+  # -- Enable the startupProbe. The container downloads the Headwind MDM web application on its first start and deploys it on every start, so the default allows up to 5 minutes before the livenessProbe takes over.
+  enabled: true
+  # -- Failure threshold for startupProbe
+  failureThreshold: 30
+  httpGet:
+    # -- Path for startupProbe
+    path: "/"
+  # -- Initial delay seconds for startupProbe
+  initialDelaySeconds: 0
+  # -- Period seconds for startupProbe
+  periodSeconds: 10
+  # -- Success threshold for startupProbe
+  successThreshold: 1
+  # -- Timeout seconds for startupProbe
+  timeoutSeconds: 1
+
 # -- Update strategy for the deployment. Set `type: Recreate` if the persistence uses `ReadWriteOnce` volumes, as a rolling update starts the new Pod before stopping the old one and it can't mount the volume on another node.
 deploymentStrategy: {}
   # type: RollingUpdate
