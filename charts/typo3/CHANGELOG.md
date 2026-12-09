@@ -1,7 +1,7 @@
 # typo3
 
-## 8.0.8
+## 8.0.9
 
 ### Changed
 
-- App Version to legacy-13.4.40
+- App Version to legacy-13.4.41
