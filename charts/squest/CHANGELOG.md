@@ -1,7 +1,7 @@
 # squest
 
-## 7.1.6
+## 7.1.7
 
 ### Changed
 
-- App Version to 1.31.10-alpine
+- App Version to 1.31.11-alpine
