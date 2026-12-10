@@ -1,7 +1,7 @@
 # mcp-for-argocd
 
-## 2.1.1
+## 2.1.2
 
-### Added
+### Changed
 
-- instructions for installing the chart from the OCI registry to the README
+- App Version to v0.9.1
