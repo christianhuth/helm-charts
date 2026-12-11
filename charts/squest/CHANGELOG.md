@@ -1,7 +1,7 @@
 # squest
 
-## 7.1.7
+## 8.0.0
 
 ### Changed
 
-- App Version to 1.31.11-alpine
+- dependency of valkey to 1.1.1
