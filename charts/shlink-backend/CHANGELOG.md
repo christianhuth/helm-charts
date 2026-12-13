@@ -1,7 +1,7 @@
 # shlink-backend
 
-## 12.0.9
+## 12.1.0
 
 ### Changed
 
-- App Version to 5.1.9
+- App Version to 5.2.0
