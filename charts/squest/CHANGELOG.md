@@ -1,7 +1,7 @@
 # squest
 
-## 7.1.7
+## 7.1.8
 
 ### Changed
 
-- App Version to 1.31.11-alpine
+- dependency of rabbitmq to 0.21.35
