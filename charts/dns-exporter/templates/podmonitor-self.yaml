@@ -1,11 +1,26 @@
-{{- if (and .Values.podMonitor.enabled .Values.podMonitor.selfMonitor.enabled) }}
-{{- if (eq .Values.podMonitor.type "google") }}
+{{/*
+  DNS Exporter self monitoring.
+
+  Renders either a prometheus PodMonitor or a Google PodMonitoring resource,
+  depending on podMonitor.type. Only the selected variant is rendered.
+*/}}
+{{- if and .Values.podMonitor.enabled .Values.podMonitor.selfMonitor.enabled }}
+{{- if eq .Values.podMonitor.type "google" }}
+{{- include "dns-exporter.podmonitor.self.google" . }}
+{{- else if eq .Values.podMonitor.type "prometheus" }}
+{{- include "dns-exporter.podmonitor.self.prometheus" . }}
+{{- end }}
+{{- end }}
+
+{{/*
+  Google PodMonitoring monitoring the DNS Exporter itself.
+*/}}
+{{- define "dns-exporter.podmonitor.self.google" -}}
+{{- if not .Values.podMonitor.selfMonitor.interval }}
+{{- fail "podMonitor.selfMonitor.interval is required for PodMonitoring resources" }}
+{{- end }}
 apiVersion: monitoring.googleapis.com/v1
 kind: PodMonitoring
-{{- else if (eq .Values.podMonitor.type "prometheus") }}
-apiVersion: monitoring.coreos.com/v1
-kind: PodMonitor
-{{- end }}
 metadata:
   labels:
     {{- include "dns-exporter.labels" . | nindent 4 }}
@@ -15,16 +30,48 @@ metadata:
     {{- with .Values.podMonitor.selfMonitor.additionalLabels }}
       {{- toYaml . | nindent 4 }}
     {{- end }}
-  name: {{ template "dns-exporter.fullname" . }}
+  name: {{ include "dns-exporter.fullname" . }}
   {{- with .Values.podMonitor.selfMonitor.namespace }}
   namespace: {{ . }}
   {{- end }}
 spec:
-  {{- if (eq .Values.podMonitor.type "google") }}
   endpoints:
-  {{- else if (eq .Values.podMonitor.type "prometheus") }}
-  podMetricsEndpoints:
+    - port: http
+      interval: {{ .Values.podMonitor.selfMonitor.interval }}
+      path: /metrics
+      {{- with .Values.podMonitor.selfMonitor.scrapeTimeout }}
+      timeout: {{ . | quote }}
+      {{- end }}
+      {{- with .Values.podMonitor.selfMonitor.metricRelabelings }}
+      metricRelabeling:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  selector:
+    matchLabels:
+      {{- include "dns-exporter.selectorLabels" . | nindent 6 }}
+{{- end -}}
+
+{{/*
+  Prometheus PodMonitor monitoring the DNS Exporter itself.
+*/}}
+{{- define "dns-exporter.podmonitor.self.prometheus" -}}
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  labels:
+    {{- include "dns-exporter.labels" . | nindent 4 }}
+    {{- with .Values.podMonitor.selfMonitor.selector }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- with .Values.podMonitor.selfMonitor.additionalLabels }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
+  name: {{ include "dns-exporter.fullname" . }}
+  {{- with .Values.podMonitor.selfMonitor.namespace }}
+  namespace: {{ . }}
   {{- end }}
+spec:
+  podMetricsEndpoints:
     - port: http
       {{- with .Values.podMonitor.selfMonitor.interval }}
       interval: {{ . }}
@@ -40,4 +87,4 @@ spec:
   selector:
     matchLabels:
       {{- include "dns-exporter.selectorLabels" . | nindent 6 }}
-{{- end }}
+{{- end -}}

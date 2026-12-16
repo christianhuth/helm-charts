@@ -225,7 +225,7 @@ serviceMonitor:
 podMonitor:
   # -- Enable a prometheus PodMonitor CR
   enabled: false
-  # -- Which api version for the podmonitor should be used. Valid values are google and prometheus
+  # -- Which api version for the podmonitor should be used. Valid values are google and prometheus. For google one PodMonitoring resource is created per target
   type: prometheus
   selfMonitor:
     # -- Enable a prometheus PodMonitor to monitor the DNS Exporter
@@ -236,13 +236,13 @@ podMonitor:
     # -- Prometheus PodMonitor selector
     selector: {}
       # prometheus: kube-prometheus
-    # -- Prometheus PodMonitor interval
+    # -- Prometheus PodMonitor interval. Required by Google PodMonitoring resources
     interval: 30s
     # -- Prometheus PodMonitor namespace
     namespace: ""
-    # -- Prometheus [MetricRelabelConfigs] to apply to samples before ingestion
+    # -- Prometheus [MetricRelabelConfigs] to apply to samples before ingestion (known as metricRelabeling for Google PodMonitoring)
     metricRelabelings: []
-    # -- Prometheus PodMonitor scrapeTimeout, cannot be longer than the scrape interval
+    # -- Prometheus PodMonitor scrapeTimeout (known as timeout for Google PodMonitoring), cannot be longer than the scrape interval
     scrapeTimeout: ""
 
   targetsMonitor:
@@ -254,13 +254,15 @@ podMonitor:
     # -- Prometheus PodMonitor selector
     selector: {}
       # prometheus: kube-prometheus
-    # -- Prometheus PodMonitor interval
+    # -- Prometheus PodMonitor interval. Required by Google PodMonitoring resources
     interval: 30s
     # -- Prometheus PodMonitor namespace
     namespace: ""
-    # -- Prometheus [MetricRelabelConfigs] to apply to samples before ingestion
+    # -- Prometheus [MetricRelabelConfigs] to apply to samples before ingestion (known as metricRelabeling for Google PodMonitoring)
     metricRelabelings: []
-    # -- Prometheus PodMonitor scrapeTimeout, cannot be longer than the scrape interval
-    scrapeTimeout: ""
-    # -- Targets that should be scraped by the DNS-Exporter
+    # -- Prometheus [RelabelConfigs] to apply to samples before scraping (only supported for prometheus PodMonitor resources)
+    relabelings: []
+    # -- Targets that should be scraped by the DNS-Exporter. For Google PodMonitoring one resource per target is created, named after the index of the target and its query_name (if set)
     targets: []
+    # -- Prometheus PodMonitor scrapeTimeout (known as timeout for Google PodMonitoring), cannot be longer than the scrape interval
+    scrapeTimeout: ""

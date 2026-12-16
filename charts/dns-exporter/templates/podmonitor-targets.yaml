@@ -1,11 +1,84 @@
-{{- if (and .Values.podMonitor.enabled .Values.podMonitor.targetsMonitor.enabled .Values.podMonitor.targetsMonitor.targets) }}
-{{- if (eq .Values.podMonitor.type "google") }}
+{{/*
+  DNS Exporter targets monitoring.
+
+  Renders either a prometheus PodMonitor or Google PodMonitoring resources,
+  depending on podMonitor.type. Only the selected variant is rendered.
+*/}}
+{{- if and .Values.podMonitor.enabled .Values.podMonitor.targetsMonitor.enabled .Values.podMonitor.targetsMonitor.targets }}
+{{- if eq .Values.podMonitor.type "google" }}
+{{- include "dns-exporter.podmonitor.targets.google" . }}
+{{- else if eq .Values.podMonitor.type "prometheus" }}
+{{- include "dns-exporter.podmonitor.targets.prometheus" . }}
+{{- end }}
+{{- end }}
+
+{{/*
+  Google PodMonitoring for the targets.
+
+  The Google PodMonitoring API does not support multiple scrape endpoints for the
+  same port on the same pods within one resource, so one PodMonitoring resource
+  per target is created, as the prometheus-blackbox-exporter chart does. The
+  resource names are generated from the index of the target and, if set, its
+  query_name, which also allows monitoring the same target with different settings.
+  See https://github.com/GoogleCloudPlatform/prometheus-engine/blob/main/charts/operator/crds/monitoring.googleapis.com_podmonitorings.yaml
+*/}}
+{{- define "dns-exporter.podmonitor.targets.google" -}}
+{{- if not .Values.podMonitor.targetsMonitor.interval }}
+{{- fail "podMonitor.targetsMonitor.interval is required for PodMonitoring resources" }}
+{{- end }}
+{{- range $index, $target := .Values.podMonitor.targetsMonitor.targets }}
+{{- /*
+  The resource name is generated from the index of the target and, if set, its
+  query_name. The query_name is sanitized to be a valid DNS name.
+*/}}
+{{- $name := "" }}
+{{- if (hasKey $target "query_name") }}
+{{- if and (kindIs "slice" $target.query_name) (gt (len $target.query_name) 0) }}
+{{- $name = regexReplaceAll "[^a-z0-9.-]+" (index $target.query_name 0 | lower) "-" | trimAll "-." | trunc 63 | trimSuffix "-" }}
+{{- end }}
+{{- end }}
+---
 apiVersion: monitoring.googleapis.com/v1
 kind: PodMonitoring
-{{- else if (eq .Values.podMonitor.type "prometheus") }}
+metadata:
+  labels:
+    {{- include "dns-exporter.labels" $ | nindent 4 }}
+    {{- with $.Values.podMonitor.targetsMonitor.selector }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- with $.Values.podMonitor.targetsMonitor.additionalLabels }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
+  name: {{ include "dns-exporter.fullname" $ }}-{{ $index }}{{ if $name }}-{{ $name }}{{ end }}
+  {{- with $.Values.podMonitor.targetsMonitor.namespace }}
+  namespace: {{ . }}
+  {{- end }}
+spec:
+  endpoints:
+    - port: http
+      interval: {{ $.Values.podMonitor.targetsMonitor.interval }}
+      params:
+        {{- toYaml $target | nindent 8 }}
+      path: /query
+      {{- with $.Values.podMonitor.targetsMonitor.scrapeTimeout }}
+      timeout: {{ . | quote }}
+      {{- end }}
+      {{- with $.Values.podMonitor.targetsMonitor.metricRelabelings }}
+      metricRelabeling:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  selector:
+    matchLabels:
+      {{- include "dns-exporter.selectorLabels" $ | nindent 6 }}
+{{- end }}
+{{- end -}}
+
+{{/*
+  Prometheus PodMonitor for the targets, with one podMetricsEndpoint per target.
+*/}}
+{{- define "dns-exporter.podmonitor.targets.prometheus" -}}
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
-{{- end }}
 metadata:
   labels:
     {{- include "dns-exporter.labels" . | nindent 4 }}
@@ -15,16 +88,12 @@ metadata:
     {{- with .Values.podMonitor.targetsMonitor.additionalLabels }}
       {{- toYaml . | nindent 4 }}
     {{- end }}
-  name: {{ template "dns-exporter.fullname" . }}-for-targets
+  name: {{ include "dns-exporter.fullname" . }}-for-targets
   {{- with .Values.podMonitor.targetsMonitor.namespace }}
   namespace: {{ . }}
   {{- end }}
 spec:
-  {{- if (eq .Values.podMonitor.type "google") }}
-  endpoints:
-  {{- else if (eq .Values.podMonitor.type "prometheus") }}
   podMetricsEndpoints:
-  {{- end }}
     {{- range .Values.podMonitor.targetsMonitor.targets }}
     - port: http
       {{- with $.Values.podMonitor.targetsMonitor.interval }}
@@ -48,4 +117,4 @@ spec:
   selector:
     matchLabels:
       {{- include "dns-exporter.selectorLabels" . | nindent 6 }}
-{{- end }}
+{{- end -}}

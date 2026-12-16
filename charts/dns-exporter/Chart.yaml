@@ -2,7 +2,7 @@ apiVersion: v2
 name: dns-exporter
 description: A multi-target Prometheus exporter with an exclusive focus on DNS monitoring
 type: application
-version: 2.6.2
+version: 2.7.0
 appVersion: "1.2.3"
 home: https://github.com/christianhuth/helm-charts
 maintainers:
@@ -13,8 +13,12 @@ sources:
 annotations:
   artifacthub.io/category: monitoring-logging
   artifacthub.io/changes: |
-    - kind: added
-      description: instructions for installing the chart from the OCI registry to the README
+    - kind: changed
+      description: Google PodMonitoring resource names are now generated from the index of each target and its query_name (if set) instead of only the index and no longer contain the "for-targets" part
+    - kind: fixed
+      description: Google PodMonitoring resources are now compliant with the upstream CRD (metricRelabeling instead of metricRelabelings, timeout instead of scrapeTimeout, interval is always set)
+    - kind: changed
+      description: for Google PodMonitoring one resource per target is created, because Google does not support scraping the same port of a pod with multiple endpoints in one resource
   artifacthub.io/links: |
     - name: support
       url: https://github.com/christianhuth/helm-charts/issues
