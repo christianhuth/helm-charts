@@ -1,7 +1,7 @@
 # mongodb-community
 
-## 1.0.3
+## 2.0.0
 
 ### Changed
 
-- App Version to 8.0.40
+- App Version to 9.0.9
