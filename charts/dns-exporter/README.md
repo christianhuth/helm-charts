@@ -140,20 +140,21 @@ The command removes all the Kubernetes components associated with the chart and 
 | podMonitor.enabled | bool | `false` | Enable a prometheus PodMonitor CR |
 | podMonitor.selfMonitor.additionalLabels | object | `{}` | Prometheus PodMonitor labels |
 | podMonitor.selfMonitor.enabled | bool | `true` | Enable a prometheus PodMonitor to monitor the DNS Exporter |
-| podMonitor.selfMonitor.interval | string | `"30s"` | Prometheus PodMonitor interval |
-| podMonitor.selfMonitor.metricRelabelings | list | `[]` | Prometheus [MetricRelabelConfigs] to apply to samples before ingestion |
+| podMonitor.selfMonitor.interval | string | `"30s"` | Prometheus PodMonitor interval. Required by Google PodMonitoring resources |
+| podMonitor.selfMonitor.metricRelabelings | list | `[]` | Prometheus [MetricRelabelConfigs] to apply to samples before ingestion (known as metricRelabeling for Google PodMonitoring) |
 | podMonitor.selfMonitor.namespace | string | `""` | Prometheus PodMonitor namespace |
-| podMonitor.selfMonitor.scrapeTimeout | string | `""` | Prometheus PodMonitor scrapeTimeout, cannot be longer than the scrape interval |
+| podMonitor.selfMonitor.scrapeTimeout | string | `""` | Prometheus PodMonitor scrapeTimeout (known as timeout for Google PodMonitoring), cannot be longer than the scrape interval |
 | podMonitor.selfMonitor.selector | object | `{}` | Prometheus PodMonitor selector |
 | podMonitor.targetsMonitor.additionalLabels | object | `{}` | Prometheus PodMonitor labels |
 | podMonitor.targetsMonitor.enabled | bool | `true` | Enable a prometheus PodMonitor to monitor the Targets of the DNS Exporter |
-| podMonitor.targetsMonitor.interval | string | `"30s"` | Prometheus PodMonitor interval |
-| podMonitor.targetsMonitor.metricRelabelings | list | `[]` | Prometheus [MetricRelabelConfigs] to apply to samples before ingestion |
+| podMonitor.targetsMonitor.interval | string | `"30s"` | Prometheus PodMonitor interval. Required by Google PodMonitoring resources |
+| podMonitor.targetsMonitor.metricRelabelings | list | `[]` | Prometheus [MetricRelabelConfigs] to apply to samples before ingestion (known as metricRelabeling for Google PodMonitoring) |
 | podMonitor.targetsMonitor.namespace | string | `""` | Prometheus PodMonitor namespace |
-| podMonitor.targetsMonitor.scrapeTimeout | string | `""` | Prometheus PodMonitor scrapeTimeout, cannot be longer than the scrape interval |
+| podMonitor.targetsMonitor.relabelings | list | `[]` | Prometheus [RelabelConfigs] to apply to samples before scraping (only supported for prometheus PodMonitor resources) |
+| podMonitor.targetsMonitor.scrapeTimeout | string | `""` | Prometheus PodMonitor scrapeTimeout (known as timeout for Google PodMonitoring), cannot be longer than the scrape interval |
 | podMonitor.targetsMonitor.selector | object | `{}` | Prometheus PodMonitor selector |
-| podMonitor.targetsMonitor.targets | list | `[]` | Targets that should be scraped by the DNS-Exporter |
-| podMonitor.type | string | `"prometheus"` | Which api version for the podmonitor should be used. Valid values are google and prometheus |
+| podMonitor.targetsMonitor.targets | list | `[]` | Targets that should be scraped by the DNS-Exporter. For Google PodMonitoring one resource per target is created, named after the index of the target and its query_name (if set) |
+| podMonitor.type | string | `"prometheus"` | Which api version for the podmonitor should be used. Valid values are google and prometheus. For google one PodMonitoring resource is created per target |
 | podSecurityContext | object | `{}` | pod-level security context |
 | priorityClassName | string | `""` | Priority class name ref: https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass |
 | replicaCount | int | `1` | Number of replicas |
