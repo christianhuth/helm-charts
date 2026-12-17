@@ -1,7 +1,7 @@
 # proxysql
 
-## 3.2.3
+## 3.2.4
 
 ### Changed
 
-- App Version to 3.0.13
+- App Version to 3.0.14
