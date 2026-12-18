@@ -1,7 +1,7 @@
 # gateway-api-crds
 
-## 1.3.1
+## 1.3.2
 
-### Added
+### Changed
 
-- instructions for installing the chart from the OCI registry to the README
+- Gateway API CRDs to v1.7.1
