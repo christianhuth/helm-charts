@@ -1,7 +1,7 @@
 # syncstorage-rs
 
-## 8.2.2
+## 8.3.0
 
 ### Changed
 
-- App Version to 0.25.2
+- App Version to 0.26.0

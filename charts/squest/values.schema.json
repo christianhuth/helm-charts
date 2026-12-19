@@ -1501,7 +1501,7 @@
           "description": "pod-level security context",
           "properties": {
             "fsGroup": {
-              "default": "999",
+              "default": 999,
               "required": [],
               "title": "fsGroup"
             }
