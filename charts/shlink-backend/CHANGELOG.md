@@ -1,7 +1,7 @@
 # shlink-backend
 
-## 12.1.1
+## 12.1.2
 
 ### Changed
 
-- dependency of rabbitmq to 0.21.35
+- App Version to 5.2.1
