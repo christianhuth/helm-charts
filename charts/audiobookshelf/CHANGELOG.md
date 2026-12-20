@@ -1,7 +1,7 @@
 # audiobookshelf
 
-## 2.6.0
+## 3.0.0
 
 ### Changed
 
-- App Version to 2.38.0
+- App Version to 3.0.0
