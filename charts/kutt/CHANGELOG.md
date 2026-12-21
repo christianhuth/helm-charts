@@ -1,7 +1,7 @@
 # kutt
 
-## 10.1.2
+## 10.1.3
 
-### Added
+### Changed
 
-- instructions for installing the chart from the OCI registry to the README
+- App Version to v3.2.7

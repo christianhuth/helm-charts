@@ -170,7 +170,7 @@ Instead of `existingSecret` you can set `password`, which lets the chart create 
 | image.pullPolicy | string | `"Always"` | image pull policy |
 | image.registry | string | `"docker.io"` | image registory |
 | image.repository | string | `"kutt/kutt"` | image repository |
-| image.tag | string | `"v3.2.6"` | Overrides the image tag |
+| image.tag | string | `"v3.2.7"` | Overrides the image tag |
 | imagePullSecrets | list | `[]` | If defined, uses a Secret to pull an image from a private Docker registry or repository. |
 | ingress.annotations | object | `{}` | Additional annotations for the Ingress resource |
 | ingress.className | string | `""` | IngressClass that will be be used to implement the Ingress |
