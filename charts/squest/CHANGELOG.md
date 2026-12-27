@@ -1,7 +1,7 @@
 # squest
 
-## 7.1.8
+## 7.2.0
 
 ### Changed
 
-- dependency of rabbitmq to 0.21.35
+- dependency of rabbitmq to 0.22.0
