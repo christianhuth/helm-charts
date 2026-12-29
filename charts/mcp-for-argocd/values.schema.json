@@ -141,6 +141,14 @@
       "title": "deploymentStrategy",
       "type": "object"
     },
+    "extraArgs": {
+      "description": "Additional command arguments that will be passed to the MCP server",
+      "items": {
+        "required": []
+      },
+      "title": "extraArgs",
+      "type": "array"
+    },
     "extraEnv": {
       "description": "additional environment variables to be added to the pods",
       "items": {
@@ -820,6 +828,7 @@
     "nodeSelector",
     "tolerations",
     "affinity",
+    "extraArgs",
     "extraEnv",
     "extraEnvFrom",
     "argocd",

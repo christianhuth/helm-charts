@@ -1,7 +1,7 @@
 # mcp-for-argocd
 
-## 2.1.2
+## 2.2.0
 
-### Changed
+### Added
 
-- App Version to v0.9.1
+- extraArgs value to pass additional arguments to the MCP server

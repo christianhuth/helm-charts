@@ -44,6 +44,9 @@ spec:
             {{- if .Values.auth.allowUnauthenticated }}
             - --allow-unauthenticated
             {{- end }}
+            {{- with .Values.extraArgs }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           env:
             - name: ARGOCD_BASE_URL
               value: {{ .Values.argocd.baseUrl | quote }}
