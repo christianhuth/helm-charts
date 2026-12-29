@@ -192,6 +192,10 @@ tolerations: []
 # -- Affinity settings for pod assignment
 affinity: {}
 
+# -- Additional command arguments that will be passed to the MCP server
+extraArgs: []
+  # - --stateless   # keep no sessions in memory, so any replica can answer any request
+
 # -- additional environment variables to be added to the pods
 extraEnv: []
   # - name: FOO

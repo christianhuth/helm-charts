@@ -74,6 +74,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | autoscaling.minReplicas | int | `1` |  |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | deploymentStrategy | object | `{}` | Update strategy for the deployment |
+| extraArgs | list | `[]` | Additional command arguments that will be passed to the MCP server |
 | extraEnv | list | `[]` | additional environment variables to be added to the pods |
 | extraEnvFrom | list | `[]` | additional environment variables from ConfigMaps or Secrets |
 | fullnameOverride | string | `""` | String to fully override `"mcp-for-argocd.fullname"` |
