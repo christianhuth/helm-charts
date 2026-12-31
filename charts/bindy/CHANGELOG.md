@@ -1,7 +1,7 @@
 # bindy
 
-## 1.9.4
+## 1.10.0
 
-### Added
+### Changed
 
-- instructions for installing the chart from the OCI registry to the README
+- App Version to v0.9.0
