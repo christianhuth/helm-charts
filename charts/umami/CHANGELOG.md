@@ -1,7 +1,7 @@
 # umami
 
-## 8.2.1
+## 8.3.0
 
 ### Changed
 
-- App Version to 3.5.1
+- App Version to 3.6.0
